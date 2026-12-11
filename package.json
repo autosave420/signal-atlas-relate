@@ -1,0 +1,13 @@
+{
+  "name": "signal-atlas-relate",
+  "version": "1.0.0",
+  "private": false,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@relate/relate": "1.6.0"
+  }
+}

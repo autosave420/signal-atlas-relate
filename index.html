@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <meta name="description" content="A local-first reading graph powered by Relate.">
+  <title>Signal Atlas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Signal Atlas home"><span class="brand-mark">S</span><span>Signal Atlas</span></a>
+    <div class="top-status"><span class="status-dot"></span><span id="db-status">Opening local graph</span><span class="divider"></span><span>Relate <b id="db-version">--</b></span></div>
+    <button class="icon-button" id="refresh" aria-label="Refresh graph" title="Refresh graph"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg></button>
+  </header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading"><div><span class="eyebrow">YOUR READING GRAPH</span><h1>Connections</h1></div><span class="count" id="count">--</span></div>
+      <label class="searchbox"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="search" type="search" placeholder="Find a source or topic" autocomplete="off"><kbd>/</kbd></label>
+      <div class="filter-row" role="group" aria-label="Filter graph"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="Source">Sources</button><button class="filter" data-filter="Topic">Topics</button><button class="filter" data-filter="Claim">Claims</button></div>
+      <div class="list-heading"><span>GRAPH ITEMS</span><button id="new-source" class="text-button">+ Add source</button></div>
+      <div id="items" class="items" role="list"></div>
+      <div class="sidebar-foot"><span class="database-icon">◈</span><div><b>Stored on this device</b><small>Single-file Relate database</small></div></div>
+    </aside>
+    <section class="workspace">
+      <div class="workspace-head"><div><span class="eyebrow">EXPLORE RELATIONSHIPS</span><h2 id="view-title">Knowledge map</h2><p id="view-subtitle">Follow the links between sources, claims and topics.</p></div><div class="view-actions"><button id="fit" class="secondary-button">Fit graph</button><button id="add-open" class="primary-button">+ Add source</button></div></div>
+      <div class="canvas-wrap" id="canvas-wrap"><svg id="graph" role="img" aria-label="Interactive graph of sources, claims, and topics"></svg><div class="canvas-note"><span class="status-dot"></span><span>Live query · local Relate file</span></div><div id="empty" class="empty hidden"><span class="empty-mark">S</span><b>No matches</b><span>Try a different search.</span></div></div>
+      <div class="bottom-row"><div class="legend"><span><i class="legend-dot source"></i>Source</span><span><i class="legend-dot topic"></i>Topic</span><span><i class="legend-dot claim"></i>Claim</span></div><div id="selection" class="selection">Select a node to inspect its connections.</div></div>
+    </section>
+    <aside class="inspector">
+      <div class="inspector-head"><div><span class="eyebrow">DETAILS</span><h2 id="detail-title">Graph overview</h2></div><button id="close-detail" class="icon-button hidden" aria-label="Clear selection" title="Clear selection"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div id="detail-body" class="detail-body"><div class="overview-stat"><span>Nodes</span><b id="node-total">--</b></div><div class="overview-stat"><span>Relationships</span><b id="edge-total">--</b></div><div class="callout"><span class="callout-icon">↗</span><p>Find the thread between two ideas by selecting any node in the map.</p></div><div class="query-card"><span class="eyebrow">UNDER THE HOOD</span><code>MATCH (s:Source)-[:MENTIONS]-&gt;(t:Topic)<br>RETURN s, t</code><small>Cypher runs directly inside the app.</small></div></div>
+      <div class="inspector-foot"><span class="privacy-shield">◈</span><span>Samples are fictional.<br>No URLs are fetched.</span></div>
+    </aside>
+  </main>
+  <dialog id="source-dialog">
+    <form id="source-form" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow">ADD TO YOUR GRAPH</span><h2>New source</h2></div><button type="button" class="icon-button" id="cancel-source" aria-label="Close dialog"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <label>Source title<input name="title" maxlength="120" required placeholder="What did you read?"></label>
+      <label>Website or publication<input name="host" maxlength="100" placeholder="example.org"></label>
+      <label>Connected topic<input name="topic" maxlength="60" required placeholder="A theme or idea"></label>
+      <label>Note <span class="optional">Optional</span><textarea name="note" maxlength="400" rows="3" placeholder="Why does this source matter?"></textarea></label>
+      <div class="dialog-actions"><button type="button" id="cancel-source-text" class="secondary-button">Cancel</button><button class="primary-button" type="submit">Save source</button></div>
+      <p class="form-error" id="form-error" role="alert"></p>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
